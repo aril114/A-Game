@@ -1,57 +1,59 @@
 using Godot;
-using System;
 
-public partial class Enemy : Node2D
+public partial class Enemy : Mob
 {
-	[Export]
-	public float Speed { get; set; }
-	
 	/// <summary>
 	/// Узел, в сторону которого будет двигаться враг
 	/// </summary>
 	[Export]
 	public Node2D TargetNode { get; set; }
-	
-	// Called when the node enters the scene tree for the first time.
+
+	[Export] public bool ViewEnabled { get; set; } = true;
+	[Export] public float ViewRotationSpeed { get; set; } = 80.0f;
+	[Export] public Node2D ViewCollisionShape2D { get; set; }
+
 	public override void _Ready()
 	{
-	}
-
-	// Called every frame. 'delta' is the elapsed time since the previous frame.
-	public override void _Process(double delta)
-	{
+		ViewCollisionShape2D = GetNode<Node2D>("Area2D/CollisionPolygon2D");
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
-		Vector2 targetPosition = TargetNode.GlobalPosition;
+		var floatDelta = (float)delta;
+		ProcessView(floatDelta, ViewEnabled);
+		ProcessMoving(floatDelta);
+	}
+
+	private void ProcessMoving(float delta)
+	{
+		if (TargetNode == null)
+			return;
+
+		var targetPosition = TargetNode.GlobalPosition;
 		
-		if (!GlobalPosition.Equals(targetPosition))
-		{
-			var diffX = targetPosition.X - GlobalPosition.X;
-			var diffY = targetPosition.Y - GlobalPosition.Y;
-			
-			if (Math.Abs(diffX) < Speed)
-			{
-				SetGlobalPosition(new Vector2(targetPosition.X, GlobalPosition.Y));
-			}
+		var direction = new Vector2(
+				targetPosition.X - GlobalPosition.X,
+				targetPosition.Y - GlobalPosition.Y
+			).Normalized();
+		
+		Translate(direction * Speed * delta);
+	}
 
-			else
-			{
-				var deltaX = Speed * Math.Sign(diffX);
-				Translate(new Vector2(deltaX, 0));
-			}
-			
-			if (Math.Abs(diffY) < Speed)
-			{
-				SetGlobalPosition(new Vector2(GlobalPosition.X, targetPosition.Y));
-			}
+	private void ProcessView(float delta, bool isViewEnabled)
+	{
+		if (isViewEnabled)
+			RotationDegrees += delta * ViewRotationSpeed;
+	}
 
-			else
-			{
-				var deltaY = Speed * Math.Sign(diffY);
-				Translate(new Vector2(0, deltaY));
-			}
-		}
+	private void OnArea2DBodyEntered(Node2D body)
+	{
+		TargetNode = body;
+		ViewEnabled = false;
+	}
+
+	private void OnArea2DBodyExited(Node2D body)
+	{
+		TargetNode = null;
+		ViewEnabled = true;
 	}
 }
