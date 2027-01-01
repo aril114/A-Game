@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="A_Game.Game/A_Game.Game.csproj" />
+  <Project Path="A_Game.Linux/A_Game.Linux.csproj" DefaultStartup="true" />
+  <Project Path="A_Game.macOS/A_Game.macOS.csproj" />
+</Solution>
