@@ -44,7 +44,7 @@ public partial class Enemy : Node2D
 			
 			if (Math.Abs(diffY) < Speed)
 			{
-				SetGlobalPosition(new Vector2(GlobalPosition.X, 0));
+				SetGlobalPosition(new Vector2(GlobalPosition.X, targetPosition.Y));
 			}
 
 			else

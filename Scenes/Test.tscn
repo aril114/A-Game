@@ -14,8 +14,8 @@ position = Vector2(593, 324)
 texture = ExtResource("1_gxb1y")
 script = ExtResource("2_gxb1y")
 
-[node name="Enemy" type="Sprite2D" parent="." unique_id=904562513 node_paths=PackedStringArray("TargetPlayer")]
+[node name="Enemy" type="Sprite2D" parent="." unique_id=904562513 node_paths=PackedStringArray("TargetNode")]
 texture = SubResource("CompressedTexture2D_v5sa5")
 script = ExtResource("3_0dy5s")
 Speed = 1.0
-TargetPlayer = NodePath("../Player")
+TargetNode = NodePath("../Player")
