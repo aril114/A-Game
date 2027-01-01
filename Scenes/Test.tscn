@@ -13,6 +13,7 @@ load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.cte
 position = Vector2(593, 324)
 texture = ExtResource("1_gxb1y")
 script = ExtResource("2_gxb1y")
+Speed = 100
 
 [node name="Enemy" type="Sprite2D" parent="." unique_id=904562513 node_paths=PackedStringArray("TargetPlayer")]
 texture = SubResource("CompressedTexture2D_v5sa5")
