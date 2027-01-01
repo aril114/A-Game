@@ -2,6 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://bx40bofn7yy27" path="res://icon.svg" id="1_gxb1y"]
 [ext_resource type="Script" uid="uid://bjnbrcvfynq1" path="res://Scripts/PlayerController.cs" id="2_gxb1y"]
+[ext_resource type="Script" uid="uid://bs4rqb01cngjp" path="res://Scripts/Enemy.cs" id="3_0dy5s"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_v5sa5"]
+load_path = "res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex"
 
 [node name="Test" type="Node2D" unique_id=1048237885]
 
@@ -9,3 +13,9 @@
 position = Vector2(593, 324)
 texture = ExtResource("1_gxb1y")
 script = ExtResource("2_gxb1y")
+
+[node name="Enemy" type="Sprite2D" parent="." unique_id=904562513 node_paths=PackedStringArray("TargetPlayer")]
+texture = SubResource("CompressedTexture2D_v5sa5")
+script = ExtResource("3_0dy5s")
+Speed = 1.0
+TargetPlayer = NodePath("../Player")
