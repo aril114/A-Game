@@ -1,5 +1,7 @@
 using Godot;
 
+namespace Game.Scripts;
+
 public partial class Enemy : Mob
 {
 	/// <summary>
@@ -32,9 +34,9 @@ public partial class Enemy : Mob
 		var targetPosition = TargetNode.GlobalPosition;
 		
 		var direction = new Vector2(
-				targetPosition.X - GlobalPosition.X,
-				targetPosition.Y - GlobalPosition.Y
-			).Normalized();
+			targetPosition.X - GlobalPosition.X,
+			targetPosition.Y - GlobalPosition.Y
+		).Normalized();
 		
 		Translate(direction * Speed * delta);
 	}
@@ -51,7 +53,7 @@ public partial class Enemy : Mob
 		ViewEnabled = false;
 	}
 
-	private void OnArea2DBodyExited(Node2D body)
+	private void OnArea2DBodyExited(Node2D _)
 	{
 		TargetNode = null;
 		ViewEnabled = true;
