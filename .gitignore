@@ -4,3 +4,7 @@
 
 # Jetbrains IDE's
 .idea/
+
+# Qodana analysis
+qodana.yaml
+

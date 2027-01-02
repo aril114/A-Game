@@ -1,5 +1,6 @@
-using System;
 using Godot;
+
+namespace Game.Scripts;
 
 public partial class Player : Mob
 {
